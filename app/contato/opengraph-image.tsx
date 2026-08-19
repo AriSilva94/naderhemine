@@ -12,7 +12,10 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default async function Image() {
-  const photo = await publicImage("assets/entrance.jpg");
+  const [logo, photo] = await Promise.all([
+    publicImage("assets/logo.png"),
+    publicImage("assets/entrance.jpg"),
+  ]);
 
   return new ImageResponse(
     (
@@ -20,6 +23,8 @@ export default async function Image() {
         eyebrow="Contato"
         title="Envie sua mensagem"
         subtitle="Whatsapp, telefone e endereço da clínica em Araraquara/SP."
+        theme="dark"
+        logo={logo}
         photo={photo}
       />
     ),

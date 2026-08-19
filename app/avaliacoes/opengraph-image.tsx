@@ -12,7 +12,10 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default async function Image() {
-  const photo = await publicImage("assets/consultation.jpg");
+  const [logo, photo] = await Promise.all([
+    publicImage("assets/logo.png"),
+    publicImage("assets/consultation.jpg"),
+  ]);
 
   return new ImageResponse(
     (
@@ -20,6 +23,8 @@ export default async function Image() {
         eyebrow="Avaliações"
         title="Feedback de pacientes que passaram por aqui"
         subtitle="Comentários de pacientes publicados no Google."
+        theme="dark"
+        logo={logo}
         photo={photo}
       />
     ),

@@ -12,7 +12,10 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default async function Image() {
-  const photo = await publicImage("assets/operatory-wide.jpg");
+  const [logo, photo] = await Promise.all([
+    publicImage("assets/logo.png"),
+    publicImage("assets/operatory-wide.jpg"),
+  ]);
 
   return new ImageResponse(
     (
@@ -20,6 +23,8 @@ export default async function Image() {
         eyebrow="Clínica"
         title="Venha conhecer meu consultório"
         subtitle="Estrutura, equipamentos e tecnologia no Edifício América, em Araraquara/SP."
+        theme="dark"
+        logo={logo}
         photo={photo}
       />
     ),

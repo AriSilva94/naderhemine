@@ -70,7 +70,9 @@ export function OgFrame({
   const hairline = dark ? "rgba(196,164,97,0.30)" : "rgba(160,131,73,0.26)";
   const accent = dark ? palette.goldLight : palette.gold;
   const len = title.length;
-  const titleSize = len > 58 ? 50 : len > 42 ? 58 : len > 30 ? 68 : 76;
+  const baseSize = len > 58 ? 50 : len > 42 ? 58 : len > 30 ? 68 : 76;
+  // com a logotipia no topo sobra menos altura para o título
+  const titleSize = logo ? Math.round(baseSize * 0.86) : baseSize;
 
   return (
     <div
@@ -238,10 +240,10 @@ export function OgFrame({
             <div
               style={{
                 display: "flex",
-                marginTop: logo ? 20 : 26,
+                marginTop: logo ? 18 : 26,
                 maxWidth: photo ? 520 : 700,
-                fontSize: 23,
-                lineHeight: 1.55,
+                fontSize: logo ? 21 : 23,
+                lineHeight: 1.5,
                 color: soft,
               }}
             >
@@ -256,7 +258,7 @@ export function OgFrame({
               width: photo ? 480 : 620,
               height: 1,
               background: hairline,
-              marginBottom: 24,
+              marginBottom: logo ? 20 : 24,
             }}
           />
           <div

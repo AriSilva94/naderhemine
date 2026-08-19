@@ -44,6 +44,8 @@ export default async function Image({
   const { slug } = await params;
   const post = getPost(slug);
 
+  const logo = await publicImage("assets/logo.png");
+
   if (!post) {
     const seal = await publicImage("assets/seal.png");
     return new ImageResponse(
@@ -53,6 +55,7 @@ export default async function Image({
           title="Endodontia de alto padrão"
           subtitle="Casos documentados etapa por etapa sob microscópio operatório."
           theme="dark"
+          logo={logo}
           seal={seal}
         />
       ),
@@ -70,6 +73,7 @@ export default async function Image({
         title={post.title}
         subtitle={post.excerpt}
         theme="dark"
+        logo={logo}
         photo={photo}
         badge={`${count} ${count === 1 ? "imagem" : "imagens"}`}
       />

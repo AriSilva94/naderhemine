@@ -12,7 +12,10 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default async function Image() {
-  const photo = await publicImage("assets/dr-sobre.jpg");
+  const [logo, photo] = await Promise.all([
+    publicImage("assets/logo.png"),
+    publicImage("assets/dr-sobre.jpg"),
+  ]);
 
   return new ImageResponse(
     (
@@ -20,6 +23,8 @@ export default async function Image() {
         eyebrow="Sobre"
         title="Prazer, eu sou o Dr. Nader Hemine"
         subtitle="Um pouco sobre mim e minha trajetória dentro da Endodontia."
+        theme="dark"
+        logo={logo}
         photo={photo}
       />
     ),
